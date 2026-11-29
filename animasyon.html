@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tuncay Baba ve Yiğit</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #fdf3e1; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; font-family: 'Baloo 2', system-ui, sans-serif; color: #4a3426; }
+  h1 { font-size: clamp(22px, 5vw, 34px); font-weight: 800; margin-bottom: 8px; text-align: center; }
+  p.alt { font-size: 15px; opacity: .75; margin-bottom: 14px; text-align: center; }
+  .sahne { width: 100%; max-width: 900px; border-radius: 28px; overflow: hidden; box-shadow: 0 18px 40px rgba(120, 80, 40, .25); background: #bfe3f5; }
+  svg { display: block; width: 100%; height: auto; }
+  svg text { font-family: 'Baloo 2', system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Tuncay Baba ve Yiğit: Envanter Günü</h1>
+<p class="alt">Baba atar, Yiğit tutar, kutular sayılır!</p>
+<div class="sahne">
+<svg viewBox="0 0 800 450" id="svg">
+  <!-- arka plan -->
+  <rect width="800" height="450" fill="#bfe3f5"/>
+  <circle cx="70" cy="70" r="38" fill="#ffe27a"/>
+  <g fill="#fff" opacity=".9">
+    <ellipse id="bulut1" cx="200" cy="70" rx="55" ry="20"/>
+    <ellipse id="bulut2" cx="470" cy="50" rx="45" ry="16"/>
+  </g>
+  <!-- depo duvarı -->
+  <rect x="0" y="150" width="800" height="240" fill="#f4dcb8"/>
+  <rect x="0" y="150" width="800" height="14" fill="#e2c194"/>
+  <!-- raf -->
+  <g>
+    <rect x="40" y="200" width="150" height="10" rx="4" fill="#a8754a"/>
+    <rect x="40" y="270" width="150" height="10" rx="4" fill="#a8754a"/>
+    <rect x="44" y="200" width="8" height="190" fill="#8c5e38"/>
+    <rect x="178" y="200" width="8" height="190" fill="#8c5e38"/>
+    <rect x="60" y="168" width="34" height="32" rx="4" fill="#d9a066"/>
+    <rect x="100" y="174" width="28" height="26" rx="4" fill="#c98d55"/>
+    <rect x="140" y="236" width="32" height="34" rx="4" fill="#d9a066"/>
+  </g>
+  <!-- sayaç tabelası -->
+  <g transform="translate(590,22)">
+    <rect width="190" height="58" rx="14" fill="#4a3426"/>
+    <text x="95" y="24" fill="#ffe27a" font-size="15" font-weight="800" text-anchor="middle">ENVANTER</text>
+    <text id="sayac" x="95" y="48" fill="#fff" font-size="22" font-weight="800" text-anchor="middle">0 kutu</text>
+  </g>
+  <!-- zemin -->
+  <rect x="0" y="380" width="800" height="70" fill="#c9a27a"/>
+  <rect x="0" y="380" width="800" height="6" fill="#b48a62"/>
+
+  <!-- yığılan kutular -->
+  <g id="yigin"></g>
+
+  <!-- gölgeler -->
+  <ellipse cx="280" cy="384" rx="70" ry="10" fill="#000" opacity=".12"/>
+  <ellipse id="yGolge" cx="520" cy="384" rx="50" ry="8" fill="#000" opacity=".12"/>
+
+  <!-- TUNCAY BABA -->
+  <g id="baba" transform="translate(280,380)">
+    <g id="babaGovde">
+      <rect x="-30" y="-50" width="22" height="52" rx="10" fill="#3b4a6b"/>
+      <rect x="8" y="-50" width="22" height="52" rx="10" fill="#3b4a6b"/>
+      <rect x="-50" y="-150" width="100" height="110" rx="40" fill="#3f8fd8"/>
+      <rect x="-12" y="-150" width="24" height="18" rx="6" fill="#2f6fae"/>
+      <!-- kollar -->
+      <g id="babaKolL" transform="translate(-44,-128)"><rect x="-11" y="0" width="22" height="66" rx="11" fill="#3f8fd8"/><circle cx="0" cy="66" r="12" fill="#f3c39a"/></g>
+      <g id="babaKolR" transform="translate(44,-128)"><rect x="-11" y="0" width="22" height="66" rx="11" fill="#3f8fd8"/><circle cx="0" cy="66" r="12" fill="#f3c39a"/></g>
+      <!-- kafa -->
+      <g transform="translate(0,-205)">
+        <circle r="60" fill="#f3c39a"/>
+        <path d="M-60 -5 Q-62 -62 0 -66 Q62 -62 60 -5 Q48 -38 0 -40 Q-48 -38 -60 -5Z" fill="#4a2f20"/>
+        <circle cx="-60" cy="4" r="11" fill="#eab08a"/><circle cx="60" cy="4" r="11" fill="#eab08a"/>
+        <g id="babaGoz"><ellipse cx="-20" cy="2" rx="7" ry="10" fill="#2b1d14"/><ellipse cx="20" cy="2" rx="7" ry="10" fill="#2b1d14"/>
+          <circle cx="-18" cy="-2" r="2.5" fill="#fff"/><circle cx="22" cy="-2" r="2.5" fill="#fff"/></g>
+        <path d="M-32 -18 Q-20 -24 -8 -18" stroke="#4a2f20" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M8 -18 Q20 -24 32 -18" stroke="#4a2f20" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="-36" cy="22" rx="10" ry="6" fill="#f29a8a" opacity=".6"/><ellipse cx="36" cy="22" rx="10" ry="6" fill="#f29a8a" opacity=".6"/>
+        <path d="M-22 22 Q-11 14 0 20 Q11 14 22 22 Q11 18 0 24 Q-11 18 -22 22Z" fill="#4a2f20"/>
+        <path id="babaAgiz" d="M-14 32 Q0 44 14 32" stroke="#7a3b2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+    <text y="40" text-anchor="middle" font-size="18" font-weight="800" fill="#4a3426">Tuncay Baba</text>
+  </g>
+
+  <!-- YİĞİT -->
+  <g id="yigit" transform="translate(520,380)">
+    <g id="yigitGovde">
+      <rect x="-22" y="-36" width="17" height="38" rx="8" fill="#355e3b"/>
+      <rect x="5" y="-36" width="17" height="38" rx="8" fill="#355e3b"/>
+      <rect x="-38" y="-110" width="76" height="80" rx="30" fill="#f28c38"/>
+      <path d="M-20 -80 h40" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+      <g id="yigitKolL" transform="translate(-34,-96)"><rect x="-9" y="0" width="18" height="50" rx="9" fill="#f28c38"/><circle cx="0" cy="50" r="10" fill="#f6cfa8"/></g>
+      <g id="yigitKolR" transform="translate(34,-96)"><rect x="-9" y="0" width="18" height="50" rx="9" fill="#f28c38"/><circle cx="0" cy="50" r="10" fill="#f6cfa8"/></g>
+      <g transform="translate(0,-152)">
+        <circle r="46" fill="#f6cfa8"/>
+        <path d="M-46 -6 Q-44 -50 0 -52 Q44 -50 46 -6 Q30 -30 0 -30 Q-30 -30 -46 -6Z" fill="#6b4226"/>
+        <!-- şapka -->
+        <path d="M-44 -20 Q-40 -60 0 -60 Q40 -60 44 -20Z" fill="#e2433b"/>
+        <path d="M10 -22 Q60 -26 66 -12 Q40 -14 10 -14Z" fill="#c4322b"/>
+        <circle cy="-60" r="6" fill="#fff"/>
+        <circle cx="-46" cy="4" r="9" fill="#efbb92"/><circle cx="46" cy="4" r="9" fill="#efbb92"/>
+        <g id="yigitGoz"><ellipse cx="-15" cy="2" rx="6" ry="9" fill="#2b1d14"/><ellipse cx="15" cy="2" rx="6" ry="9" fill="#2b1d14"/>
+          <circle cx="-13" cy="-2" r="2.2" fill="#fff"/><circle cx="17" cy="-2" r="2.2" fill="#fff"/></g>
+        <ellipse cx="-28" cy="18" rx="8" ry="5" fill="#f29a8a" opacity=".7"/><ellipse cx="28" cy="18" rx="8" ry="5" fill="#f29a8a" opacity=".7"/>
+        <path id="yigitAgiz" d="M-11 20 Q0 32 11 20" stroke="#7a3b2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+    </g>
+    <text y="40" text-anchor="middle" font-size="18" font-weight="800" fill="#4a3426">Yiğit</text>
+  </g>
+
+  <!-- uçan kutu -->
+  <g id="kutu" transform="translate(120,250)">
+    <rect x="-20" y="-20" width="40" height="40" rx="5" fill="#d9a066" stroke="#a8754a" stroke-width="3"/>
+    <path d="M-20 -4 h40" stroke="#a8754a" stroke-width="3"/>
+    <rect x="-6" y="-20" width="12" height="16" fill="#f1e3b8"/>
+  </g>
+
+  <!-- konuşma balonları -->
+  <g id="balonBaba" opacity="0">
+    <rect id="balonBabaR" x="150" y="40" width="240" height="56" rx="20" fill="#fff" stroke="#4a3426" stroke-width="3"/>
+    <path d="M260 94 l14 22 l6 -22" fill="#fff" stroke="#4a3426" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="258" y="88" width="26" height="8" fill="#fff"/>
+    <text id="balonBabaT" x="270" y="75" text-anchor="middle" font-size="19" font-weight="800" fill="#4a3426"></text>
+  </g>
+  <g id="balonYigit" opacity="0">
+    <rect x="420" y="100" width="220" height="56" rx="20" fill="#fff" stroke="#4a3426" stroke-width="3"/>
+    <path d="M510 154 l10 22 l10 -22" fill="#fff" stroke="#4a3426" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="508" y="148" width="24" height="8" fill="#fff"/>
+    <text id="balonYigitT" x="530" y="135" text-anchor="middle" font-size="19" font-weight="800" fill="#4a3426"></text>
+  </g>
+
+  <!-- kutlama kalpleri -->
+  <g id="kalpler"></g>
+</svg>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const DONGU = 4.2;        // bir kutunun süresi (sn)
+const KUTU_SAYISI = 5;    // kutlamadan önce kaç kutu
+const KUTLAMA = 4.5;
+const TOPLAM = DONGU * KUTU_SAYISI + KUTLAMA;
+
+const babaSoz = ['Hazır mısın Yiğit?', 'Geliyor ikincisi!', 'Bu biraz ağır!', 'Dikkat, uçuyor!', 'Son kutu oğlum!'];
+const yigitSoz = ['Yakaladım baba!', 'Bir tane daha!', 'Hiç ağır değil!', 'Hop! Tuttum!', 'Bitti mi yoksa?'];
+
+const yigin = $('yigin');
+const stackX = 680, zemin = 380;
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+const clamp = t => Math.max(0, Math.min(1, t));
+
+function kutuSvg(x, y, r = 0) {
+  return `<g transform="translate(${x},${y}) rotate(${r})"><rect x="-20" y="-20" width="40" height="40" rx="5" fill="#d9a066" stroke="#a8754a" stroke-width="3"/><path d="M-20 -4 h40" stroke="#a8754a" stroke-width="3"/><rect x="-6" y="-20" width="12" height="16" fill="#f1e3b8"/></g>`;
+}
+function yiginCiz(n) {
+  let s = '';
+  for (let i = 0; i < n; i++) s += kutuSvg(stackX + (i % 2 ? 3 : -3), zemin - 20 - i * 40);
+  yigin.innerHTML = s;
+}
+function balon(id, metin, gorunur) {
+  $(id).setAttribute('opacity', gorunur ? 1 : 0);
+  if (metin !== null) $(id + 'T').textContent = metin;
+}
+function kol(id, aci) { const el = $(id); const t = el.getAttribute('transform').split(' rotate')[0]; el.setAttribute('transform', `${t} rotate(${aci})`); }
+
+let sonSayi = -1, sonKalp = -1;
+function kalpUret() {
+  const g = $('kalpler'); g.innerHTML = '';
+  for (let i = 0; i < 9; i++) {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', 'M0 6 C-12 -6 -24 6 0 24 C24 6 12 -6 0 6Z');
+    p.setAttribute('fill', ['#e2433b', '#f28c38', '#ff7aa8'][i % 3]);
+    p.dataset.x = 260 + Math.random() * 300; p.dataset.h = 120 + Math.random() * 140; p.dataset.d = Math.random() * .8;
+    g.appendChild(p);
+  }
+}
+
+function kare(ms) {
+  const t = (ms / 1000) % TOPLAM;
+  const zaman = ms / 1000;
+  const i = Math.floor(t / DONGU);           // hangi kutu
+  const u = t - i * DONGU;                    // döngü içi zaman
+  const kutlamada = i >= KUTU_SAYISI;
+
+  // nefes alma / zıplama
+  let babaY = Math.sin(zaman * 2.2) * 2, yigitY = Math.sin(zaman * 2.6 + 1) * 2;
+  let babaL = 10, babaR = -10, yL = 10, yR = -10;
+  let kx = 120, ky = 250, kr = 0, kGor = true;
+  let yerdeki = 0;
+
+  // göz kırpma
+  const kirp = (zaman % 3.3) < .12 ? .15 : 1;
+  $('babaGoz').setAttribute('transform', `scale(1 ${kirp})`);
+  $('yigitGoz').setAttribute('transform', `scale(1 ${(zaman + 1.4) % 3.7 < .12 ? .15 : 1})`);
+
+  if (!kutlamada) {
+    yerdeki = i;
+    if (u < 0.9) {               // babanın raftan alması
+      const s = ease(u / 0.9);
+      kx = lerp(120, 290, s); ky = lerp(250, 270, s) - Math.sin(s * Math.PI) * 30;
+      babaL = lerp(10, -70, s); babaR = lerp(-10, -60, s);
+      balon('balonBaba', babaSoz[i], u > .3);
+    } else if (u < 1.9) {        // fırlatış
+      const s = clamp((u - .9) / 1.0);
+      kx = lerp(290, 520, s); ky = lerp(270, 270, s) - Math.sin(s * Math.PI) * 160; kr = s * 360;
+      babaL = lerp(-70, -150, Math.min(1, s * 2)); babaR = lerp(-60, -140, Math.min(1, s * 2));
+      yL = lerp(10, 150, s); yR = lerp(-10, -150, s);
+      balon('balonBaba', babaSoz[i], s < .6);
+    } else if (u < 3.1) {        // Yiğit yakalar ve yığına koyar
+      const s = ease(clamp((u - 1.9) / 1.2));
+      const hedefY = zemin - 20 - i * 40;
+      kx = lerp(520, stackX, s); ky = lerp(270, hedefY, s) - Math.sin(s * Math.PI) * 40;
+      yL = lerp(150, 60, s); yR = lerp(-150, -120, s);
+      yigitY -= Math.sin(clamp((u - 1.9) / .4) * Math.PI) * 10;
+      balon('balonYigit', yigitSoz[i], true);
+      babaL = 20; babaR = -20;
+    } else {
+      kGor = false; yerdeki = i + 1;
+      balon('balonYigit', null, u < 3.6);
+      babaL = 10 + Math.sin(zaman * 8) * 4; babaR = -10;
+    }
+    if (u < 1.9) balon('balonYigit', null, false);
+    if (u >= 1.9) balon('balonBaba', null, false);
+    $('sayac').textContent = (u >= 3.1 ? i + 1 : i) + ' kutu';
+    $('kalpler').innerHTML = ''; sonKalp = -1;
+  } else {                       // kutlama
+    const c = t - DONGU * KUTU_SAYISI;
+    kGor = false; yerdeki = KUTU_SAYISI;
+    if (sonKalp < 0) { kalpUret(); sonKalp = 1; }
+    const zip = Math.abs(Math.sin(c * 5)) * 26 * (c < 3.4 ? 1 : 0);
+    babaY = -zip; yigitY = -Math.abs(Math.sin(c * 5 + .6)) * 32 * (c < 3.4 ? 1 : 0);
+    babaL = 160; babaR = -160; yL = 160; yR = -160;
+    balon('balonBaba', 'Harika iş, oğlum!', c < 3.8);
+    balon('balonYigit', 'Beşlik çak baba!', c > .8 && c < 3.8);
+    $('sayac').textContent = KUTU_SAYISI + ' kutu ✓';
+    [...$('kalpler').children].forEach(p => {
+      const k = clamp((c - p.dataset.d) / 2.8);
+      p.setAttribute('transform', `translate(${p.dataset.x},${300 - k * p.dataset.h}) scale(${.6 + k * .5})`);
+      p.setAttribute('opacity', k > 0 ? 1 - k : 0);
+    });
+    if (c > 4.0) { yerdeki = Math.round(KUTU_SAYISI * (1 - (c - 4) / .5)); }
+  }
+
+  $('baba').setAttribute('transform', `translate(280,${380 + babaY})`);
+  $('yigit').setAttribute('transform', `translate(520,${380 + yigitY})`);
+  $('yGolge').setAttribute('rx', 50 + yigitY);
+  kol('babaKolL', babaL); kol('babaKolR', babaR);
+  kol('yigitKolL', yL); kol('yigitKolR', yR);
+  $('babaAgiz').setAttribute('d', kutlamada ? 'M-16 30 Q0 52 16 30Z' : 'M-14 32 Q0 44 14 32');
+  $('yigitAgiz').setAttribute('d', kutlamada || (u > 1.9 && u < 3.6) ? 'M-12 18 Q0 38 12 18Z' : 'M-11 20 Q0 32 11 20');
+  $('babaAgiz').setAttribute('fill', kutlamada ? '#7a3b2a' : 'none');
+  $('yigitAgiz').setAttribute('fill', (kutlamada || (u > 1.9 && u < 3.6)) ? '#7a3b2a' : 'none');
+
+  const kutu = $('kutu');
+  kutu.setAttribute('opacity', kGor ? 1 : 0);
+  kutu.setAttribute('transform', `translate(${kx},${ky}) rotate(${kr})`);
+  if (yerdeki !== sonSayi) { yiginCiz(yerdeki); sonSayi = yerdeki; }
+
+  $('bulut1').setAttribute('cx', 200 + Math.sin(zaman * .2) * 40);
+  $('bulut2').setAttribute('cx', 470 + Math.cos(zaman * .17) * 50);
+  requestAnimationFrame(kare);
+}
+requestAnimationFrame(kare);
+</script>
+</body>
+</html>

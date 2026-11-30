@@ -3,3 +3,4 @@ araclar/kamera-envanter/veri/
 araclar/kamera-envanter/lokasyonlar/
 *.xlsx
 *.rar
+__pycache__/

@@ -1,0 +1,5 @@
+# Kamera envanteri: cihaz verisi asla depoya girmez (depo herkese açık)
+araclar/kamera-envanter/veri/
+araclar/kamera-envanter/lokasyonlar/
+*.xlsx
+*.rar
